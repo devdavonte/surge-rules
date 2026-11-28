@@ -1,0 +1,37 @@
+name: Build GEOIP CN+MY
+
+on:
+  schedule:
+    - cron: "0 0 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install mmdb_writer netaddr maxminddb
+      - name: Download sources
+        run: |
+          cd geoip
+          curl -sL https://raw.githubusercontent.com/17mon/china_ip_list/master/china_ip_list.txt -o china_ip_list.txt
+          curl -sL https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt -o china6.txt
+          curl -sL https://ftp.apnic.net/apnic/stats/apnic/delegated-apnic-latest -o delegated-apnic-latest.txt
+      - name: Build Country.mmdb
+        run: python3 geoip/build_geoip.py
+      - name: Clean sources
+        run: rm -f geoip/china_ip_list.txt geoip/china6.txt geoip/delegated-apnic-latest.txt
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add geoip/Country.mmdb
+          git diff --cached --quiet || git commit -m "Update GEOIP Country.mmdb CN+MY"
+          git push
