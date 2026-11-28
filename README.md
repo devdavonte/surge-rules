@@ -1,0 +1,40 @@
+# surge-rules
+
+我自己的 Surge 6 DOMAIN-SET 规则集，不 fork 任何仓库，从零维护。
+
+## 结构
+
+```
+surge-rules/
+├── surge.conf          # 引用下面这些文件的 [Rule] 示例
+└── domainset/
+    ├── proxy.conf      # 走代理：Google / YouTube / GitHub / X / Telegram 等
+    ├── ai.conf         # 走代理：OpenAI / Claude / Gemini / DeepSeek 等
+    ├── streaming.conf  # 走代理：Netflix / Disney+ / Spotify / TikTok 等
+    ├── apple.conf      # 默认直连：Apple / iCloud
+    ├── direct.conf     # 直连：本地 / 国内服务
+    ├── reject.conf     # 拦截：广告 / 追踪
+    └── custom.conf     # 临时规则，先放这里
+```
+
+## DOMAIN-SET 格式
+
+每行一个域名，`#` 是注释：
+
+```
+example.com      # 精确匹配，只匹配这一个
+.google.com      # 匹配 google.com 本身 + 所有子域名
+```
+
+## 怎么维护
+
+1. 想加一个域名，就在对应的 `.conf` 里加一行，前面加 `.` 就是含子域名
+2. 提交到 GitHub，Surge 会按 `update-interval=86400` 每天自动拉一次，不用重新导入配置
+3. 临时 / 不确定的规则先放 `custom.conf`，确认没问题再移到正式文件
+4. 误杀了就把那行删掉，提交后等 Surge 更新，或者在 Surge 里手动更新规则集
+
+## 在 Surge 里用
+
+把 `surge.conf` 里的 `[Rule]` 段复制进你自己的 Surge 配置，`Proxy` 换成你自己的 AWS VLESS 节点所在的策略组名。
+
+注意：同一个 URL 不能同时当 RULE-SET 和 DOMAIN-SET 用，这里全部都是 DOMAIN-SET。
