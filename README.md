@@ -46,7 +46,7 @@ example.com      # 精确匹配，只匹配这一个
 
 ## GEOIP
 
-`geoip/Country.mmdb` 是我自己建的 MaxMind 数据库，只含 CN + MY，其他国家查不到，会掉到 `FINAL,Proxy`。
+`geoip/Country.mmdb` 是我自己建的 MaxMind 数据库，只含 CN + MY，其他国家查不到，会掉到 `FINAL,DIRECT`。
 
 数据源：CN IPv4 用 `17mon/china_ip_list`，CN IPv6 用 `gaoyifan/china-operator-ip`，MY 用 APNIC 官方分配表。
 
