@@ -7,6 +7,11 @@
 ```
 surge-rules/
 ├── surge.conf          # 引用下面这些文件的 [Rule] 示例
+├── geoip/
+│   ├── Country.mmdb    # 我自己的 GeoIP 数据库，只含 CN + MY
+│   ├── build_geoip.py  # 构建脚本
+│   └── README.md
+├── .github/workflows/geoip.yml  # 每周自动重建 Country.mmdb
 └── domainset/
     ├── proxy.conf      # 走代理：Google / YouTube / GitHub / X / Telegram 等
     ├── ai.conf         # 走代理：OpenAI / Claude / Gemini / DeepSeek 等
@@ -38,3 +43,19 @@ example.com      # 精确匹配，只匹配这一个
 把 `surge.conf` 里的 `[Rule]` 段复制进你自己的 Surge 配置，`Proxy` 换成你自己的 AWS VLESS 节点所在的策略组名。
 
 注意：同一个 URL 不能同时当 RULE-SET 和 DOMAIN-SET 用，这里全部都是 DOMAIN-SET。
+
+## GEOIP
+
+`geoip/Country.mmdb` 是我自己建的 MaxMind 数据库，只含 CN + MY，其他国家查不到，会掉到 `FINAL,Proxy`。
+
+数据源：CN IPv4 用 `17mon/china_ip_list`，CN IPv6 用 `gaoyifan/china-operator-ip`，MY 用 APNIC 官方分配表。
+
+`surge.conf` 里已经写好了：
+
+```
+geoip-maxmind-url = https://raw.githubusercontent.com/devdavonte/surge-rules/main/geoip/Country.mmdb
+GEOIP,CN,DIRECT
+GEOIP,MY,DIRECT
+```
+
+每周 GitHub Actions 会自动重新构建一次。
