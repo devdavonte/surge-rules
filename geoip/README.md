@@ -10,15 +10,15 @@
 - CN IPv6：`gaoyifan/china-operator-ip`（`china6.txt`）
 - MY IPv4 + IPv6：APNIC `delegated-apnic-latest`，国家代码 `MY`，状态 `allocated` / `assigned`
 
-构建时只取 CN 和 MY，其他 IP 查不到国家，这样在 Surge 白名单模式下：
+构建时只取 CN 和 MY，其他 IP 查不到国家。Surge 里这样用：
 
 ```
 GEOIP,CN,DIRECT
 GEOIP,MY,DIRECT
-FINAL,Proxy
+FINAL,DIRECT
 ```
 
-中国和马来西亚 IP 直连，其他 IP 掉到 FINAL 走代理。
+中国和马来西亚 IP 直连；现在 FINAL 也是 DIRECT，没匹配到的都直连，只有域名规则集里明确写了 Proxy 的才走代理。
 
 ## 本地构建
 
