@@ -12,9 +12,9 @@ surge-rules/
     ├── ai.conf         # 走代理：OpenAI / Claude / Gemini / DeepSeek 等
     ├── streaming.conf  # 走代理：Netflix / Disney+ / Spotify / TikTok 等
     ├── apple.conf      # 默认直连：Apple / iCloud
-    ├── direct.conf     # 直连：本地 / 国内服务
+    ├── direct.conf     # 直连：只放中国服务
     ├── reject.conf     # 拦截：广告 / 追踪
-    └── custom.conf     # 临时规则，先放这里
+    └── custom.conf     # 直连：旅行 / 临时规则，如马来西亚的 Facebook / Instagram / WhatsApp
 ```
 
 ## DOMAIN-SET 格式
