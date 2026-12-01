@@ -12,6 +12,8 @@ surge-rules/
 │   ├── build_geoip.py  # 构建脚本
 │   └── README.md
 ├── .github/workflows/geoip.yml  # 每周自动重建 Country.mmdb
+├── modules/
+│   └── 91dsp.sgmodule  # Surge 插件：91短视频解锁、净化广告（由 QX 配置转换）
 └── domainset/
     ├── proxy.conf      # 走代理：Google / YouTube / GitHub / X / Telegram 等
     ├── ai.conf         # 走代理：OpenAI / Claude / Gemini / DeepSeek 等
@@ -59,3 +61,12 @@ GEOIP,MY,DIRECT
 ```
 
 每周 GitHub Actions 会自动重新构建一次。
+
+## Surge 插件
+
+`modules/` 里放 Surge 模块（`.sgmodule`），在 Surge 里用模块链接安装：
+
+- 91短视频：`https://raw.githubusercontent.com/devdavonte/surge-rules/main/modules/91dsp.sgmodule`
+  - 解锁金币视频、VIP 视频，净化广告
+  - 由 Quantumult X 配置转换而来，原作者：彭于晏，脚本仍引用原作者的远程 JS
+  - 安装后开启模块，并确保 Surge MITM 证书已安装信任
