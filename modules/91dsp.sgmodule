@@ -1,0 +1,26 @@
+#!name=91短视频
+#!desc=91短视频解锁金币视频、VIP视频，净化广告。由 Quantumult X 配置转换而来，脚本仍引用原作者的远程 JS。
+#!author=彭于晏
+#!homepage=https://github.com/89996462/Quantumult-X
+#!category=Video
+#!system=ios
+
+# 原 QX 配置：https://raw.githubusercontent.com/89996462/Quantumult-X/main/ghs/91dsp.conf
+# 脚本作者：彭于晏，更新时间：2026-6-2
+# 使用声明：此脚本仅供学习与交流，请勿转载与贩卖！
+# 注意：必须开启 Surge 的 MITM 并安装信任证书，捕获成功后点击通知即可观看。
+# 另外按原作者说明，使用时关闭其他同类脚本。
+
+[MITM]
+hostname = %APPEND% pfzpnj.rsvurzldo.cc, *.rsvurzldo.cc, ujvxsl.rsvurzldo.cc, zwsfxv.rsvurzldo.cc, pwa1.drkusdmul.cc, *.drkusdmul.cc, new.jfxgtd.cn, *.jfxgtd.cn, tp2.jfxgtd.cn, tp3.jfxgtd.cn, 10play.ncbfdb.cn, 10play.*.cn, 120play.*.cn, tp5.iajckz.cn, h5play.*.com, long.*.cn, *.fipxor.cn, p4.aozngkwm.com, *.aozngkwm.com, api2.fnomellx.cc, *.fnomellx.cc, api2.anpbbxdyo.com, *.anpbbxdyo.com
+
+[Script]
+91dsp = type=http-request, pattern=^https:\/\/[^\/]*\..*\.cn\/\w+\/[a-z0-9]{32}\/[a-z0-9]{32}\.m3u8(\?.*)?, requires-body=false, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ghs/91dsp.js, timeout=10
+91dspad = type=http-response, pattern=^https?:\/\/[^\/]+\/pwa\.php, requires-body=true, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ghs/91dspad.js, timeout=10
+
+[URL Rewrite]
+^https?:\/\/ap\.dc-report\.cc\/ - reject
+^https?:\/\/[^\/]+\/upload_01\/ads\/ - reject
+^https?:\/\/[^\/]+\/upload\/ads\/ - reject
+^https?:\/\/[^\/]+\/new\/ads\/ - reject
+^https?:\/\/pwa1\.drkusdmul\.cc\/img\/splash\..+\.png - reject
