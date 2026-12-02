@@ -3,7 +3,7 @@
 #!author=Yu9191 Rewrite
 #!homepage=https://github.com/Yu9191/Rewrite
 #!date=2026-06-03
-#!system=ios
+#!system=iOS,iPadOS,tvOS,macOS
 
 # 原配置：https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/hvvj0/fi11.snippet
 # 脚本：https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/hvvj0/dist/fi11.js
