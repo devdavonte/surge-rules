@@ -1,0 +1,16 @@
+# custom.lsr — 由 domainset/custom.conf 转换，Loon 远程规则格式
+# 格式：DOMAIN-SUFFIX,域名 = 本身+子域名；DOMAIN,域名 = 精确匹配
+# 策略不在文件里，在 loon.lcf 的 [Remote Rule] 里指定
+DOMAIN-SUFFIX,gov.my
+DOMAIN-SUFFIX,com.my
+DOMAIN-SUFFIX,m.me
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-SUFFIX,cdninstagram.com
+DOMAIN-SUFFIX,whatsapp.com
+DOMAIN-SUFFIX,whatsapp.net
+DOMAIN-SUFFIX,wa.me
+DOMAIN-SUFFIX,twitter.com
+DOMAIN-SUFFIX,x.com
+DOMAIN-SUFFIX,twimg.com
+DOMAIN-SUFFIX,telegram.org
+DOMAIN-SUFFIX,t.me
