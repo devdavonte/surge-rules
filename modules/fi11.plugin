@@ -1,0 +1,18 @@
+#!name=Fi11 VIP 解锁
+#!desc=Fi11 VIP解锁+去广告
+#!author=Yu9191 Rewrite
+#!homepage=https://github.com/Yu9191/Rewrite
+#!date=2026-06-03
+#!system=ios
+
+# 原配置：https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/hvvj0/fi11.snippet
+# 脚本：https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/hvvj0/dist/fi11.js
+# 由原 .snippet 转换而来：[rewrite_local] -> [Rewrite]，[mitm] -> [Mitm]，
+# 两条规则和 MITM 域名保持原样，脚本仍引用原作者的远程 JS。
+
+[Rewrite]
+^https?:\/\/a74d\.uwegu\.com\/(videos\/v2\/getUrl|visitor\/add) url script-analyze-echo-response https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/hvvj0/dist/fi11.js
+^https?:\/\/a74d\.uwegu\.com\/(videos\/(getInfo|getList|getRecommendListByVideoId|getFeatured|getHot)|gather\/(getDetail|getListByVideoId)|visitor\/getOrderInfo|user\/(getUserHome|getInfo|detail|info)|home\/(getAds|getMoreAds|getMoreAdsList)) url script-response-body https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/hvvj0/dist/fi11.js
+
+[Mitm]
+hostname = a74d.uwegu.com
