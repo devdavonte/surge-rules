@@ -13,7 +13,9 @@ surge-rules/
 │   └── README.md
 ├── .github/workflows/geoip.yml  # 每周自动重建 Country.mmdb
 ├── modules/
-│   └── 91dsp.sgmodule  # Surge 插件：91短视频解锁、净化广告（由 QX 配置转换）
+│   ├── 91dsp.sgmodule  # Surge 插件：91短视频解锁、净化广告（由 QX 配置转换）
+│   ├── fi11.sgmodule   # Surge 插件：Fi11 VIP 解锁、去广告
+│   └── fi11.plugin     # Loon 插件：Fi11 VIP 解锁、去广告
 └── domainset/
     ├── proxy.conf      # 走代理：Google / YouTube / GitHub / X / Telegram 等
     ├── ai.conf         # 走代理：OpenAI / Claude / Gemini / DeepSeek 等
@@ -70,3 +72,7 @@ GEOIP,MY,DIRECT
   - 解锁金币视频、VIP 视频，净化广告
   - 由 Quantumult X 配置转换而来，原作者：彭于晏，脚本仍引用原作者的远程 JS
   - 安装后开启模块，并确保 Surge MITM 证书已安装信任
+- Fi11 VIP 解锁、去广告，原作者：Yu9191 Rewrite
+  - Surge：`https://raw.githubusercontent.com/devdavonte/surge-rules/main/modules/fi11.sgmodule`
+  - Loon：`https://raw.githubusercontent.com/devdavonte/surge-rules/main/modules/fi11.plugin`
+  - 脚本仍引用原作者的远程 JS，脚本本身已支持 Surge / Loon
