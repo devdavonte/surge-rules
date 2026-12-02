@@ -1,0 +1,56 @@
+# Loon 配置示例 — 由 surge.conf 转换
+# 顺序就是优先级：拦截 > 自定义 > AI > Apple > 流媒体 > 代理 > 直连 > GEOIP CN/MY > final
+# 注意：这是示例配置，不是完整可直接用的配置
+# [Proxy] 里填你自己的 AWS VLESS 节点，[Proxy Group] 里的 Proxy 就是你的策略组名
+# Loon 格式已确认：
+# - 远程规则是 .lsr 文件，每行 DOMAIN-SUFFIX,域名 / DOMAIN,域名，策略在 [Remote Rule] 里指定
+# - [Remote Rule] 写法：URL, policy=策略, tag=名字, enabled=true
+# - [Rule] 里 final 是小写：final,DIRECT
+# - GEOIP 数据库用 [General] 里的 geoip-url 指定，不是 Surge 的 geoip-maxmind-url
+# - Surge 专属字段已去掉：loglevel、hijack-dns、all-hybrid、block-quic、exclude-simple-hostnames 等
+
+[General]
+dns-server = system,8.8.8.8,8.8.4.4
+ipv6 = false
+skip-proxy = 127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local,captive.apple.com
+bypass-tun = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,127.0.0.0/8
+proxy-test-url = http://www.google.com/generate_204
+internet-test-url = http://captive.apple.com
+test-timeout = 5
+# GeoIP 数据库：我自己的 CN+MY Country.mmdb，和 Surge 用同一个文件
+geoip-url = https://raw.githubusercontent.com/devdavonte/surge-rules/main/geoip/Country.mmdb
+
+[Proxy]
+# 在这里填你自己的节点，例如：
+# AWS = vless,你的服务器地址,443,uuid=你的UUID,tls=true,sni=你的SNI
+
+[Proxy Group]
+Proxy = select,DIRECT
+
+[Rule]
+# GeoIP：中国和马来西亚直连（用我自己的 Country.mmdb）
+GEOIP,CN,DIRECT
+GEOIP,MY,DIRECT
+# 兜底：没匹配到的直接走直连，和 Surge 的 FINAL,DIRECT 一样
+final,DIRECT
+
+[Remote Rule]
+# 广告 / 追踪拦截
+https://raw.githubusercontent.com/devdavonte/surge-rules/main/loon/rules/reject.lsr, policy=REJECT, tag=Reject, enabled=true
+# 你自己的规则，优先级最高，走直连（旅行 / 临时直连）
+https://raw.githubusercontent.com/devdavonte/surge-rules/main/loon/rules/custom.lsr, policy=DIRECT, tag=Custom, enabled=true
+# AI
+https://raw.githubusercontent.com/devdavonte/surge-rules/main/loon/rules/ai.lsr, policy=Proxy, tag=AI, enabled=true
+# Apple，默认直连
+https://raw.githubusercontent.com/devdavonte/surge-rules/main/loon/rules/apple.lsr, policy=DIRECT, tag=Apple, enabled=true
+# 流媒体
+https://raw.githubusercontent.com/devdavonte/surge-rules/main/loon/rules/streaming.lsr, policy=Proxy, tag=Streaming, enabled=true
+# 代理
+https://raw.githubusercontent.com/devdavonte/surge-rules/main/loon/rules/proxy.lsr, policy=Proxy, tag=Proxy, enabled=true
+# 直连
+https://raw.githubusercontent.com/devdavonte/surge-rules/main/loon/rules/direct.lsr, policy=DIRECT, tag=Direct, enabled=true
+
+[Plugin]
+# Fi11 VIP 解锁、去广告（.lpx，Loon 插件）
+https://raw.githubusercontent.com/devdavonte/surge-rules/main/modules/fi11.lpx, enabled=true
+# 注意：91dsp 只有 Surge 版（.sgmodule），没有 Loon 版，不在这里列
