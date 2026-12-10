@@ -1,0 +1,9 @@
+#!name=ZeeSigner LocalDevVPN (zeejb.com)
+#!desc=Official ZeeSigner local loopback module for on-device signing (https://zeejb.com/zeesigner/)
+
+[General]
+ipv6-vif = disabled
+tun-included-routes = %INSERT% 10.7.0.1/32
+
+[IP Rewrite]
+10.7.0.1 = reflect
